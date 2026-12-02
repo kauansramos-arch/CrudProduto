@@ -14,6 +14,7 @@ public class menuProduto {
             System.out.println();
             System.out.println("=== PRODUTOS - EMPRESA A ===");
             System.out.println("1-Cadastrar  2-Listar  3-Alterar  4-Excluir  0-Sair");
+            System.out.println("5-Buscar por codigo  6-Estoque baixo  7-Valor total");
 
             opcao = lerInteiro("Opcao: ");
 
@@ -33,6 +34,18 @@ public class menuProduto {
 
                     case 4:
                         excluir();
+                        break;
+
+                    case 5:
+                        buscarPorCodigo();
+                        break;
+
+                    case 6:
+                        listarEstoqueBaixo();
+                        break;
+
+                    case 7:
+                        valorTotalEstoque();
                         break;
 
                     case 0:
@@ -109,6 +122,37 @@ public class menuProduto {
                 System.out.println("Nenhum produto com o ID " + id + ".");
             }
         }
+    }
+
+    static void buscarPorCodigo() throws SQLException {
+        String codigo = lerTexto("Codigo do produto: ");
+        Produto p = dao.buscarPorCodigo(codigo);
+
+        if (p != null) {
+            System.out.printf("%s - %s | R$ %.2f | estoque %d%n",
+                p.getCodigo(), p.getDescricao(), p.getPreco(), p.getEstoque());
+        } else {
+            System.out.println("Produto nao encontrado.");
+        }
+    }
+
+    static void listarEstoqueBaixo() throws SQLException {
+        int limite = lerInteiro("Limite de estoque: ");
+        List<Produto> produtos = dao.listarEstoqueBaixo(limite);
+
+        for (Produto p : produtos) {
+            System.out.printf("%s (%d) - %s%n",
+                p.getCodigo(), p.getEstoque(), p.getDescricao());
+        }
+
+        if (produtos.isEmpty()) {
+            System.out.println("Nenhum produto encontrado.");
+        }
+    }
+
+    static void valorTotalEstoque() throws SQLException {
+        double total = dao.valorTotalEstoque();
+        System.out.printf("Valor total do estoque: R$ %.2f%n", total);
     }
 
     // Metodos de leitura: leem uma linha inteira e convertem

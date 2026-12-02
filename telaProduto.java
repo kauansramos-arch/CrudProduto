@@ -1,4 +1,3 @@
-
 import java.awt.Font;
 import java.sql.SQLException;
 import java.util.List;
@@ -26,6 +25,10 @@ public class telaProduto extends JFrame {
     JButton btnAlterar = new JButton("Alterar");
     JButton btnExcluir = new JButton("Excluir");
     JButton btnLimpar = new JButton("Limpar");
+
+    JLabel lblPesquisa = new JLabel("Pesquisar:");
+    JTextField txtPesquisa = new JTextField();
+    JButton btnPesquisar = new JButton("Pesquisar");
 
     // A tabela: o modelo guarda os dados, o JTable mostra
     String[] colunas = {"ID", "Codigo", "Descricao", "Preco", "Estoque"};
@@ -73,7 +76,11 @@ public class telaProduto extends JFrame {
         btnExcluir.setBounds(240, 130, 100, 30);
         btnLimpar.setBounds(350, 130, 100, 30);
 
-        rolagem.setBounds(20, 175, 580, 185);
+        lblPesquisa.setBounds(460, 130, 80, 30);
+        txtPesquisa.setBounds(540, 130, 100, 30);
+        btnPesquisar.setBounds(650, 130, 90, 30);
+
+        rolagem.setBounds(20, 175, 720, 185);
 
         add(lblTitulo);
         add(lblCodigo);
@@ -102,6 +109,7 @@ public class telaProduto extends JFrame {
         btnAlterar.addActionListener(e -> alterar());
         btnExcluir.addActionListener(e -> excluir());
         btnLimpar.addActionListener(e -> limpar());
+        btnPesquisar.addActionListener(e -> pesquisar());
 
         tabela.getSelectionModel().addListSelectionListener(e -> selecionar());
 
@@ -258,6 +266,7 @@ public class telaProduto extends JFrame {
         txtDescricao.setText("");
         txtPreco.setText("");
         txtEstoque.setText("");
+        txtPesquisa.setText("");
 
         tabela.clearSelection();
         txtCodigo.requestFocus();
@@ -268,6 +277,26 @@ public class telaProduto extends JFrame {
             this,
             "Erro no banco de dados:\n" + e.getMessage()
         );
+    }
+
+    private void pesquisar() {
+        try {
+            modelo.setRowCount(0);
+            List<Produto> produtos = dao.buscarPorDescricao(txtPesquisa.getText().trim());
+
+            for (Produto p : produtos) {
+                modelo.addRow(new Object[]{
+                    p.getId(),
+                    p.getCodigo(),
+                    p.getDescricao(),
+                    String.format("%.2f", p.getPreco()),
+                    p.getEstoque()
+                });
+            }
+
+        } catch (SQLException e) {
+            mostrarErro(e);
+        }
     }
 
     // 7. Abre a tela

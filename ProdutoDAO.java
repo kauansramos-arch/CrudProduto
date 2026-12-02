@@ -1,4 +1,3 @@
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -80,5 +79,102 @@ public class ProdutoDAO {
 
             return ps.executeUpdate();
         }
+    }
+
+    // DESAFIO 1: Busca um produto pelo codigo
+    public Produto buscarPorCodigo(String codigo) throws SQLException {
+        String sql = "SELECT id, codigo, descricao, preco, estoque "
+                   + "FROM produto WHERE codigo = ?";
+
+        try (Connection con = conexao.getConexao();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, codigo);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new Produto(
+                        rs.getInt("id"),
+                        rs.getString("codigo"),
+                        rs.getString("descricao"),
+                        rs.getDouble("preco"),
+                        rs.getInt("estoque")
+                    );
+                }
+            }
+        }
+
+        return null;
+    }
+
+    // DESAFIO 2: Lista produtos com estoque menor que o limite
+    public List<Produto> listarEstoqueBaixo(int limite) throws SQLException {
+        List<Produto> lista = new ArrayList<>();
+        String sql = "SELECT id, codigo, descricao, preco, estoque "
+                   + "FROM produto WHERE estoque < ? ORDER BY estoque ASC";
+
+        try (Connection con = conexao.getConexao();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, limite);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(new Produto(
+                        rs.getInt("id"),
+                        rs.getString("codigo"),
+                        rs.getString("descricao"),
+                        rs.getDouble("preco"),
+                        rs.getInt("estoque")
+                    ));
+                }
+            }
+        }
+
+        return lista;
+    }
+
+    // DESAFIO 3: Soma o valor de todos os produtos em estoque
+    public double valorTotalEstoque() throws SQLException {
+        String sql = "SELECT COALESCE(SUM(preco * estoque), 0) AS total "
+                   + "FROM produto";
+
+        try (Connection con = conexao.getConexao();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            if (rs.next()) {
+                return rs.getDouble("total");
+            }
+        }
+
+        return 0.0;
+    }
+
+    // DESAFIO 4: Busca produtos pela descricao
+    public List<Produto> buscarPorDescricao(String trecho) throws SQLException {
+        List<Produto> lista = new ArrayList<>();
+        String sql = "SELECT id, codigo, descricao, preco, estoque "
+                   + "FROM produto WHERE descricao LIKE ? ORDER BY descricao";
+
+        try (Connection con = conexao.getConexao();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, "%" + trecho + "%");
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(new Produto(
+                        rs.getInt("id"),
+                        rs.getString("codigo"),
+                        rs.getString("descricao"),
+                        rs.getDouble("preco"),
+                        rs.getInt("estoque")
+                    ));
+                }
+            }
+        }
+
+        return lista;
     }
 }
