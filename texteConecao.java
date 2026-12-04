@@ -1,3 +1,10 @@
+/*
+ * Classe TesteConexao
+ * Programa de teste rápido usado para verificar se o Java consegue se conectar
+ * ao banco de dados MySQL antes de executar o sistema principal.
+ */
+
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;

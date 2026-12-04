@@ -1,3 +1,9 @@
+/*
+ * Classe ProdutoDAO (Data Access Object)
+ * Responsável por toda a comunicação SQL com a tabela 'produto' no MySQL.
+ * Executa as operações do CRUD: inserir, listar, atualizar e excluir.
+ */
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

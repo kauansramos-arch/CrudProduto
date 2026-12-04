@@ -1,3 +1,8 @@
+-- Script SQL: banco_empresa_a.sql
+-- Cria o banco de dados 'empresa_a', define a estrutura da tabela 'produto'
+-- e insere os registros iniciais para testes do sistema CRUD.
+
+
 CREATE DATABASE IF NOT EXISTS empresa_a;
 USE empresa_a;
 CREATE TABLE IF NOT EXISTS produto (

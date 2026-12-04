@@ -1,3 +1,10 @@
+/*
+ * Classe Produto (Modelo)
+ * Serve como molde para representar um produto no sistema, guardando seus dados
+ * (id, código, descrição, preço e estoque) e fornecendo getters e setters.
+ */
+
+
 public class Produto {
     
     // Atributos: uma variavel para cada da tabela produto

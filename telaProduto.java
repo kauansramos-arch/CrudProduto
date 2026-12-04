@@ -1,3 +1,10 @@
+/*
+ * Classe TelaProdutos
+ * Interface gráfica (janela Swing) com campos, botões e tabela (JTable)
+ * para cadastrar, listar, alterar e excluir produtos usando o ProdutoDAO.
+ */
+
+
 import java.awt.Font;
 import java.sql.SQLException;
 import java.util.List;

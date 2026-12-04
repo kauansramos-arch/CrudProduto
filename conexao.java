@@ -1,3 +1,10 @@
+/*
+ * Classe Conexao
+ * Responsável por ler as configurações de acesso no arquivo 'db.properties'
+ * (endereço, usuário e senha) e abrir a conexão com o banco de dados MySQL.
+ */
+
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
