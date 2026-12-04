@@ -1,6 +1,4 @@
 /*
- * Garçom
- *
  * Classe TelaProdutos
  * Interface gráfica (janela Swing) com campos, botões e tabela (JTable)
  * para cadastrar, listar, alterar e excluir produtos usando o ProdutoDAO.

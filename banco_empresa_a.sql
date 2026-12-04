@@ -1,6 +1,3 @@
--- O Estoque / Geladeira
---
---
 -- Script SQL: banco_empresa_a.sql
 -- Cria o banco de dados 'empresa_a', define a estrutura da tabela 'produto'
 -- e insere os registros iniciais para testes do sistema CRUD.
