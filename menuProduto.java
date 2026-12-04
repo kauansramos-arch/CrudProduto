@@ -1,4 +1,6 @@
 /*
+ * Garçom:
+ *
  * Classe MenuProdutos
  * Interface de usuário via Terminal (console). Exibe o menu de opções,
  * lê os dados digitados pelo usuário com Scanner e chama o ProdutoDAO.
