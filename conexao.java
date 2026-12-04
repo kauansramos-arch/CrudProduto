@@ -6,19 +6,27 @@
  * (endereço, usuário e senha) e abrir a conexão com o banco de dados MySQL.
  */
 
-
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-
+import java.util.Properties;
 public class conexao {
-    // Dados do servidor MySQL: ajuste a senha para o seu computador
-    private static final String URL = "jdbc:mysql://localhost:3306/empresa_a";
-    private static final String USUARIO = "root";
-    private static final String SENHA = "root";
+    // Abre uma conexão usando os dados do arquivo db.properties
+     public static Connection getConexao() throws SQLException {
+      Properties config = new Properties();
 
-    // Abre e devolve uma nova conexao com o banco
-    public static Connection getConexao() throws SQLException {
-      return DriverManager.getConnection(URL, USUARIO, SENHA);
-    }
+       try (FileInputStream arquivo = new FileInputStream("db.properties")) {
+       config.load(arquivo);
+        } catch (IOException e) {
+          throw new SQLException(
+           "Arquivo db.properties não encontrado na pasta do projeto.");
+           }
+          return DriverManager.getConnection(
+        config.getProperty("url"),
+        config.getProperty("usuario"),
+        config.getProperty("senha"));
+   }
 }
+
